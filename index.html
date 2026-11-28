@@ -142,33 +142,17 @@
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                 <h2 class="text-xl font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-comments text-cyan-400"></i>
-                    <span>פורום דיונים ונתונים גולמיים (פומבי)</span>
+                    <span data-i18n="forumTitle">פורום דיונים ונתונים גולמיים (פומבי)</span>
                 </h2>
                 <span class="text-xs font-mono text-cyan-400 bg-cyan-950/80 px-3 py-1 rounded-full border border-cyan-800">Global Public Discussions</span>
             </div>
             
-            <p class="text-xs text-slate-300 leading-relaxed">
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="forumDesc">
                 כאן ניתן להוסיף תגובות, לנהל דיונים מקצועיים ולשתף נתונים גולמיים. התגובות מחוברות ישירות למערכת הפומבית וגלויות לכל החוקרים והמבקרים באתר.
             </p>
 
-            <!-- אזור טעינת מערכת הדיונים הפומבית מעודכן עם המזהים האמיתיים -->
-            <div id="giscus-container" class="pt-2">
-                <script src="https://giscus.app/client.js"
-                        data-repo="shmulikhazin/straiocd-blog"
-                        data-repo-id="R_kgDOVnk9WA"
-                        data-category="General"
-                        data-category-id="DIC_kwDOVnk9WM4DKxI9"
-                        data-mapping="pathname"
-                        data-strict="0"
-                        data-reactions-enabled="1"
-                        data-emit-metadata="0"
-                        data-input-position="bottom"
-                        data-theme="preferred_color_scheme"
-                        data-lang="he"
-                        crossorigin="anonymous"
-                        async>
-                </script>
-            </div>
+            <!-- אזור טעינת מערכת הדיונים הפומבית -->
+            <div id="giscus-container" class="pt-2"></div>
         </section>
 
         <!-- Search Controls -->
@@ -268,11 +252,65 @@
         <p class="text-slate-500 text-xs">DOI: <a href="https://doi.org/10.5281/zenodo.18615544" target="_blank" class="text-cyan-400 hover:underline">10.5281/zenodo.18615544</a></p>
     </footer>
 
-    <!-- מערכת תרגום מובנית + תמיכה בקישורי תמונות פומביים -->
+    <!-- מערכת תרגום מובנית + טעינת Giscus דינמית לפי שפה -->
     <script>
         const translations = {
-            he: { langName: "עברית", adminBtn: "פרסם מאמר", heroTitle: "ארכיון נתוני גולם ומאמרים מטאורולוגיים", heroDesc: "מערכת מחקר מטאורולוגית מבוססת מדידות לווין ותחנות בפועל. צפה בקבצים, הורד נתונים, קרא מאמרים והשתתף בדיונים בתגובות.", searchPlaceholder: "חפש לפי כותרת, תגיות, או נתונים...", viewArticleBtn: "צפה במאמר ותמונה", commentsText: "תגובות", deleteBtn: "מחק", editBtn: "ערוך", modalAdminTitle: "ניהול: פרסום מאמר חדש והוספת תמונה", modalAdminEditTitle: "ניהול: עריכת מאמר קיים", lblTitle: "כותרת המאמר", lblCategory: "קטגוריה", lblAbstract: "תקציר קצר", lblContent: "תוכן המאמר המלא (תומך HTML)", lblSources: "מקורות נתונים גולמיים (מופרדים בפסיק)", btnCancel: "ביטול", btnSave: "שמור שינויים", noPosts: "לא נמצאו מאמרים.", openImage: "פתח תמונה בחלון חדש", commentsTitle: "תגובות", commentAuthorPlaceholder: "שם / כינוי", commentTextPlaceholder: "תגובה...", sendBtn: "שלח" },
-            en: { langName: "English", adminBtn: "Publish Article", heroTitle: "Raw Data & Meteorological Research Archive", heroDesc: "Meteorological research system based on actual satellite and station measurements. View files, download data, read papers, and join discussions.", searchPlaceholder: "Search by title, tags, or data...", viewArticleBtn: "View Article & Image", commentsText: "Comments", deleteBtn: "Delete", editBtn: "Edit", modalAdminTitle: "Admin: Publish Article & Image URL", modalAdminEditTitle: "Admin: Edit Article", lblTitle: "Article Title", lblCategory: "Category", lblAbstract: "Short Abstract", lblContent: "Full Content (HTML Supported)", lblSources: "Raw Data Sources (Comma separated)", btnCancel: "Cancel", btnSave: "Save Changes", noPosts: "No articles found.", openImage: "Open Image in New Tab", commentsTitle: "Comments", commentAuthorPlaceholder: "Name / Nickname", commentTextPlaceholder: "Comment...", sendBtn: "Send" }
+            he: {
+                langName: "עברית",
+                adminBtn: "פרסם מאמר",
+                heroTitle: "ארכיון נתוני גולם ומאמרים מטאורולוגיים",
+                heroDesc: "מערכת מחקר מטאורולוגית מבוססת מדידות לווין ותחנות בפועל. צפה בקבצים, הורד נתונים, קרא מאמרים והשתתף בדיונים בתגובות.",
+                forumTitle: "פורום דיונים ונתונים גולמיים (פומבי)",
+                forumDesc: "כאן ניתן להוסיף תגובות, לנהל דיונים מקצועיים ולשתף נתונים גולמיים. התגובות מחוברות ישירות למערכת הפומבית וגלויות לכל החוקרים והמבקרים באתר.",
+                searchPlaceholder: "חפש לפי כותרת, תגיות, או נתונים...",
+                viewArticleBtn: "צפה במאמר ותמונה",
+                commentsText: "תגובות",
+                deleteBtn: "מחק",
+                editBtn: "ערוך",
+                modalAdminTitle: "ניהול: פרסום מאמר חדש והוספת תמונה",
+                modalAdminEditTitle: "ניהול: עריכת מאמר קיים",
+                lblTitle: "כותרת המאמר",
+                lblCategory: "קטגוריה",
+                lblAbstract: "תקציר קצר",
+                lblContent: "תוכן המאמר המלא (תומך HTML)",
+                lblSources: "מקורות נתונים גולמיים (מופרדים בפסיק)",
+                btnCancel: "ביטול",
+                btnSave: "שמור שינויים",
+                noPosts: "לא נמצאו מאמרים.",
+                openImage: "פתח תמונה בחלון חדש",
+                commentsTitle: "תגובות",
+                commentAuthorPlaceholder: "שם / כינוי",
+                commentTextPlaceholder: "תגובה...",
+                sendBtn: "שלח"
+            },
+            en: {
+                langName: "English",
+                adminBtn: "Publish Article",
+                heroTitle: "Raw Data & Meteorological Research Archive",
+                heroDesc: "Meteorological research system based on actual satellite and station measurements. View files, download data, read papers, and join discussions.",
+                forumTitle: "Global Public Discussions & Raw Data Forum",
+                forumDesc: "Here you can add comments, hold professional discussions, and share raw data. Comments are directly connected to the public repository visible to all visitors.",
+                searchPlaceholder: "Search by title, tags, or data...",
+                viewArticleBtn: "View Article & Image",
+                commentsText: "Comments",
+                deleteBtn: "Delete",
+                editBtn: "Edit",
+                modalAdminTitle: "Admin: Publish Article & Image URL",
+                modalAdminEditTitle: "Admin: Edit Article",
+                lblTitle: "Article Title",
+                lblCategory: "Category",
+                lblAbstract: "Short Abstract",
+                lblContent: "Full Content (HTML Supported)",
+                lblSources: "Raw Data Sources (Comma separated)",
+                btnCancel: "Cancel",
+                btnSave: "Save Changes",
+                noPosts: "No articles found.",
+                openImage: "Open Image in New Tab",
+                commentsTitle: "Comments",
+                commentAuthorPlaceholder: "Name / Nickname",
+                commentTextPlaceholder: "Comment...",
+                sendBtn: "Send"
+            }
         };
 
         let currentLang = localStorage.getItem('straiocd_lang') || 'he';
@@ -317,6 +355,30 @@
             return text;
         }
 
+        function loadGiscus(lang) {
+            const container = document.getElementById('giscus-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const script = document.createElement('script');
+            script.src = "https://giscus.app/client.js";
+            script.setAttribute("data-repo", "shmulikhazin/straiocd-blog");
+            script.setAttribute("data-repo-id", "R_kgDOVnk9WA");
+            script.setAttribute("data-category", "General");
+            script.setAttribute("data-category-id", "DIC_kwDOVnk9WM4DKxI9");
+            script.setAttribute("data-mapping", "pathname");
+            script.setAttribute("data-strict", "0");
+            script.setAttribute("data-reactions-enabled", "1");
+            script.setAttribute("data-emit-metadata", "0");
+            script.setAttribute("data-input-position", "bottom");
+            script.setAttribute("data-theme", "preferred_color_scheme");
+            script.setAttribute("data-lang", lang);
+            script.setAttribute("crossorigin", "anonymous");
+            script.async = true;
+
+            container.appendChild(script);
+        }
+
         async function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('straiocd_lang', lang);
@@ -331,15 +393,25 @@
             const dropdown = document.getElementById('langDropdown');
             if (dropdown) dropdown.classList.add('hidden');
 
-            document.querySelectorAll('[data-i18n]').forEach(elem => {
+            for (const elem of document.querySelectorAll('[data-i18n]')) {
                 const key = elem.getAttribute('data-i18n');
-                if (t[key]) elem.textContent = t[key];
-            });
+                if (t[key]) {
+                    elem.textContent = t[key];
+                } else if (translations.he[key]) {
+                    elem.textContent = await translateText(translations.he[key], lang);
+                }
+            }
 
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(elem => {
+            for (const elem of document.querySelectorAll('[data-i18n-placeholder]')) {
                 const key = elem.getAttribute('data-i18n-placeholder');
-                if (t[key]) elem.placeholder = t[key];
-            });
+                if (t[key]) {
+                    elem.placeholder = t[key];
+                } else if (translations.he[key]) {
+                    elem.placeholder = await translateText(translations.he[key], lang);
+                }
+            }
+
+            loadGiscus(lang);
 
             await renderPosts();
         }
